@@ -1,0 +1,120 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: #f0f0f0;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+#game-container {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    text-align: center;
+}
+
+#message {
+    margin-bottom: 20px;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #555;
+}
+
+#board {
+    display: grid;
+    grid-template-rows: repeat(6, 60px); /* 6 rows */
+    grid-template-columns: repeat(7, 60px); /* 7 columns */
+    gap: 5px;
+    background-color: #00008b; /* 深藍色棋盤 */
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.cell {
+    width: 60px;
+    height: 60px;
+    background-color: #fff; /* 洞的背景色 */
+    border-radius: 50%; /* 圓形洞 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.2s ease-in-out;
+}
+
+.cell:hover {
+    background-color: #e0e0e0;
+}
+
+.cell.player-X {
+    background-color: #e53935; /* 紅色棋子 */
+    box-shadow: 0 0 8px rgba(229, 57, 53, 0.7);
+}
+
+.cell.player-O {
+    background-color: #ffeb3b; /* 黃色棋子 */
+    box-shadow: 0 0 8px rgba(255, 235, 59, 0.7);
+}
+
+.cell.winning-piece {
+    animation: flash 1s infinite alternate;
+}
+
+@keyframes flash {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); background-color: #76ff03; } /* 勝利時閃爍 */
+}
+
+#controls {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+#reset-button {
+    padding: 10px 20px;
+    font-size: 1em;
+    cursor: pointer;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+#reset-button:hover {
+    background-color: #45a049;
+}
+
+.bomb-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.bomb-toggle input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.bomb-toggle label {
+    font-size: 1em;
+    color: #333;
+    cursor: pointer;
+}
